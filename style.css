@@ -193,6 +193,46 @@ main {
 }
 .progress-fill { height: 100%; width: 0; background: var(--ink); }
 
+/* ---------- Shows ---------- */
+.shows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.show {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1.2fr) minmax(0, 1fr) 5rem;
+  align-items: baseline;
+  gap: 0 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.show-date  { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.show-venue { font-family: var(--display); font-weight: 600; font-size: 1.25rem; }
+.show-with  { display: block; font-family: var(--body); font-weight: 400; font-size: 1rem; color: var(--dim); }
+.show-city  { color: var(--dim); }
+.tix { font-family: var(--display); font-weight: 600; justify-self: end; color: var(--needle); }
+/* Past shows: greyed out, ticket link hidden */
+.show.is-past { opacity: 0.45; }
+.show.is-past .tix { display: none; }
+.show.is-past .show-venue { font-weight: 500; }
+.past-label {
+  list-style: none;
+  padding: 20px 0 6px;
+  font-family: var(--display);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-bottom: 1px solid var(--rule);
+}
+@media (max-width: 640px) {
+  .show {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "date tix" "venue venue" "city city";
+  }
+  .show-date  { grid-area: date; }
+  .show-venue { grid-area: venue; }
+  .show-city  { grid-area: city; }
+  .tix        { grid-area: tix; }
+}
+
 /* ---------- About ---------- */
 .bio { max-width: 38em; }
 .bio p {
@@ -336,3 +376,4 @@ cite { font-style: normal; }
   .live-photos { grid-template-columns: 1fr; }
   .live-photos a.tall { grid-row: auto; aspect-ratio: 4 / 5; }
 }
+.no-upcoming { margin: 0 0 20px; }

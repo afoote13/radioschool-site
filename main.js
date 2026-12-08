@@ -105,5 +105,31 @@
     if (e.key === "ArrowLeft")  audio.currentTime = Math.max(0, audio.currentTime - 5);
   });
 
+  // ---- Shows ----
+  // One timeline, furthest-future show at top down to the oldest at the
+  // bottom. Past shows are greyed out. A show stays "upcoming" through its own date.
+  const list = document.getElementById("shows-list");
+  if (list) {
+    const now = new Date();
+    const today = now.getFullYear() + "-" +
+      String(now.getMonth() + 1).padStart(2, "0") + "-" +
+      String(now.getDate()).padStart(2, "0");
+    const shows = Array.from(list.querySelectorAll(".show"));
+    const upcoming = shows.filter(s => s.dataset.date >= today)
+      .sort((a, b) => b.dataset.date.localeCompare(a.dataset.date));
+    const past = shows.filter(s => s.dataset.date < today)
+      .sort((a, b) => b.dataset.date.localeCompare(a.dataset.date));
+
+    upcoming.forEach(s => list.appendChild(s));
+    if (past.length) {
+      const label = document.createElement("li");
+      label.className = "past-label";
+      label.textContent = "Past shows";
+      list.appendChild(label);
+      past.forEach(s => { s.classList.add("is-past"); list.appendChild(s); });
+    }
+    document.getElementById("no-upcoming").hidden = upcoming.length > 0;
+  }
+
   document.getElementById("year").textContent = new Date().getFullYear();
 })();

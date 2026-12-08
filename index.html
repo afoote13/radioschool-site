@@ -25,6 +25,7 @@
   <header class="top">
     <nav aria-label="Sections">
       <a href="#listen">Listen</a>
+      <a href="#shows">Shows</a>
       <a href="#about">About</a>
       <a href="#links">Links</a>
       <a href="#live">Live</a>
@@ -104,6 +105,57 @@
       </div>
       </div>
       </div>
+    </section>
+
+    <!-- ============ SHOWS ============
+         To add a show: copy one <li> and change data-date (YYYY-MM-DD),
+         the date text, venue, city and ticket link. Order doesn't matter:
+         the page sorts them and greys out a show the day after it happens.
+         No ticket link yet? Delete the <a class="tix"> line. -->
+    <section id="shows" class="block">
+      <h2>Shows</h2>
+      <p class="note no-upcoming" id="no-upcoming" hidden>No upcoming shows announced yet. Booking: <a href="#booking">get in touch</a>.</p>
+      <ul class="shows" id="shows-list">
+        <li class="show" data-date="2027-01-24">
+          <span class="show-date">Jan 24, 2027</span>
+          <span class="show-venue">Sunset Tavern <span class="show-with">with Mini Blinds and Le Doon</span></span>
+          <span class="show-city">Seattle, WA</span>
+          <a class="tix" href="https://dice.fm/event/aabmr2-radio-school-mini-blinds-release-show-le-doon-24th-jan-the-sunset-tavern-seattle-tickets">Tickets</a>
+        </li>
+        <li class="show" data-date="2027-03-05">
+          <span class="show-date">Mar 5, 2027</span>
+          <span class="show-venue">Crocodile Hotel</span>
+          <span class="show-city">Seattle, WA</span>
+        </li>
+        <li class="show" data-date="2026-10-17">
+          <span class="show-date">Oct 17, 2026</span>
+          <span class="show-venue">Black Lodge <span class="show-with">with Black Whales and Bloquedor Solar</span></span>
+          <span class="show-city">Seattle, WA</span>
+        </li>
+        <li class="show" data-date="2026-08-29">
+          <span class="show-date">Aug 29, 2026</span>
+          <span class="show-venue">Georgetown Lot Rock</span>
+          <span class="show-city">Seattle, WA</span>
+        </li>
+        <li class="show" data-date="2026-08-28">
+          <span class="show-date">Aug 28, 2026</span>
+          <span class="show-venue">Swan Dive <span class="show-with">with Whisper Hiss and Mini Blinds</span></span>
+          <span class="show-city">Portland, OR</span>
+        </li>
+        <li class="show" data-date="2026-04-29">
+          <span class="show-date">Apr 29, 2026</span>
+          <span class="show-venue">Sunset Tavern <span class="show-with">with The Cribs</span></span>
+          <span class="show-city">Seattle, WA</span>
+        </li>
+        <!-- Template (the "with" line is optional):
+        <li class="show" data-date="2027-01-23">
+          <span class="show-date">Jan 23, 2027</span>
+          <span class="show-venue">Venue name <span class="show-with">with Other Band</span></span>
+          <span class="show-city">Seattle, WA</span>
+          <a class="tix" href="https://...">Tickets</a>
+        </li>
+        -->
+      </ul>
     </section>
 
     <!-- ============ ABOUT ============ -->
